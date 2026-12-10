@@ -1,14 +1,14 @@
 ---
 const features = [
-  { title: 'Solo tu navegador', text: 'Protegemos el tráfico de Chrome. El resto del equipo no se modifica.' },
-  { title: 'Acceso con usuario y contraseña', text: 'Cada cuenta tiene sus credenciales. Un intento fallido repetido bloquea la IP temporalmente.' },
-  { title: 'Nodos en varias regiones', text: 'Tu conexión sale por el nodo más cercano a tu cuenta, con un nombre propio y certificado público.' },
-  { title: 'Control de destinos', text: 'Solo se permiten los sitios que tu plan incluye. Lo demás se bloquea antes de salir.' },
+  { title: 'Private browsing', text: 'Your local network sees the connection to our node, not the encrypted sites you visit.' },
+  { title: 'Other regions', text: 'Open websites as if you were in another country. Availability depends on each site.' },
+  { title: 'Only your browser', text: 'Chrome traffic is protected. Your system and other applications are not changed.' },
+  { title: 'Username and password', text: 'Each account has its own credentials. Repeated failed logins block that address for a while.' },
 ];
 ---
 
-<section id="caracteristicas" class="mx-auto max-w-6xl px-6 py-20">
-  <h2 class="text-3xl font-semibold tracking-tight">Características</h2>
+<section id="features" class="mx-auto max-w-6xl px-6 py-20">
+  <h2 class="text-3xl font-semibold tracking-tight">Features</h2>
   <div class="mt-12 grid gap-6 md:grid-cols-2">
     {features.map((f) => (
       <div class="rounded-xl border border-white/10 p-6">

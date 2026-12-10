@@ -1,0 +1,53 @@
+---
+// Results from our lab test, not from production traffic: one test machine,
+// 1000 requests through a Veilgate node, 20 in parallel.
+const requests = 1000;
+const succeeded = 1000;
+const p95Ms = 6;
+const budgetMs = 500;
+const pct = (n: number, d: number) => Math.round((n / d) * 100);
+const okPct = pct(succeeded, requests);
+const latencyPct = pct(p95Ms, budgetMs);
+---
+
+<section id="performance" class="border-t border-white/10 bg-white/[0.02]">
+  <div class="mx-auto max-w-6xl px-6 py-20">
+    <h2 class="text-3xl font-semibold tracking-tight">Performance</h2>
+    <p class="mt-4 max-w-3xl text-slate-300">
+      Results from a lab test on one machine: {requests.toLocaleString('en-US')} requests through a node, 20 in parallel.
+      This shows how the node behaves under a short burst; it is not a guarantee for your connection.
+    </p>
+
+    <div class="mt-12 grid gap-10 md:grid-cols-2">
+      <figure class="rounded-xl border border-white/10 p-6">
+        <figcaption class="text-sm text-slate-400">Requests completed successfully</figcaption>
+        <div class="mt-6 space-y-5">
+          <div>
+            <div class="mb-2 flex justify-between text-sm"><span>Successful</span><span class="font-mono">{succeeded} / {requests}</span></div>
+            <div class="h-4 w-full rounded bg-white/10">
+              <div class="h-4 rounded bg-emerald-400" style={`width: ${okPct}%`}></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="rounded-xl border border-white/10 p-6">
+        <figcaption class="text-sm text-slate-400">95th percentile latency, against a 500 ms budget</figcaption>
+        <div class="mt-6 space-y-5">
+          <div>
+            <div class="mb-2 flex justify-between text-sm"><span>p95 latency</span><span class="font-mono">{p95Ms} ms</span></div>
+            <div class="h-4 w-full rounded bg-white/10">
+              <div class="h-4 rounded bg-sky-400" style={`width: ${Math.max(latencyPct, 1)}%`}></div>
+            </div>
+          </div>
+          <div>
+            <div class="mb-2 flex justify-between text-sm"><span>Budget</span><span class="font-mono">{budgetMs} ms</span></div>
+            <div class="h-4 w-full rounded bg-white/10">
+              <div class="h-4 rounded bg-white/30" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

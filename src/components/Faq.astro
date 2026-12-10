@@ -1,23 +1,27 @@
 ---
 const items = [
   {
-    q: '¿Es una VPN?',
-    a: 'Es un acceso protegido para el navegador. Enruta el tráfico de Chrome, no el de todo el equipo ni el de otras aplicaciones.',
+    q: 'Is this a VPN?',
+    a: 'It is protected access for your browser. It routes Chrome traffic, not the whole computer or other applications.',
   },
   {
-    q: '¿Necesito instalar un programa?',
-    a: 'No. Solo necesitas la extensión de Chrome y tus credenciales.',
+    q: 'Do I need to install a program?',
+    a: 'No. You only need the Chrome extension and your login.',
   },
   {
-    q: '¿Qué pasa con mi contraseña?',
-    a: 'Se guarda en tu navegador para conectar automáticamente. Puedes cambiarla o desconectarte cuando quieras.',
+    q: 'What happens to my password?',
+    a: 'It is stored in the extension in your browser so it can connect automatically. You can change it or disconnect at any time.',
+  },
+  {
+    q: 'Which browsers are supported?',
+    a: 'Chrome, and other Chromium-based browsers. Other browsers are not supported yet.',
   },
 ];
 ---
 
-<section id="preguntas" class="border-t border-white/10 bg-white/[0.02]">
+<section id="faq" class="border-t border-white/10 bg-white/[0.02]">
   <div class="mx-auto max-w-3xl px-6 py-20">
-    <h2 class="text-3xl font-semibold tracking-tight">Preguntas frecuentes</h2>
+    <h2 class="text-3xl font-semibold tracking-tight">Frequently asked questions</h2>
     <div class="mt-10 divide-y divide-white/10">
       {items.map((item) => (
         <details class="group py-4">

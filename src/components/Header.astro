@@ -1,21 +1,23 @@
 ---
 const nav = [
-  { href: '#como-funciona', label: 'Cómo funciona' },
-  { href: '#caracteristicas', label: 'Características' },
-  { href: '#preguntas', label: 'Preguntas' },
+  { href: '#how-it-works', label: 'How it works' },
+  { href: '#features', label: 'Features' },
+  { href: '#performance', label: 'Performance' },
+  { href: '#security', label: 'Security' },
+  { href: '#faq', label: 'FAQ' },
 ];
 ---
 
-<header class="border-b border-white/10">
+<header class="sticky top-0 z-10 border-b border-white/10 bg-slate-950/90 backdrop-blur">
   <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
     <a href="/" class="text-lg font-semibold tracking-tight">Veilgate</a>
-    <ul class="hidden gap-6 text-sm text-slate-300 md:flex">
+    <ul class="hidden gap-6 text-sm text-slate-300 lg:flex">
       {nav.map((item) => (
         <li><a href={item.href} class="hover:text-white">{item.label}</a></li>
       ))}
     </ul>
     <a href="/login" class="rounded-md bg-emerald-400 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-emerald-300">
-      Iniciar sesión
+      Sign in
     </a>
   </nav>
 </header>
