@@ -1,0 +1,31 @@
+---
+const steps = [
+  {
+    title: 'Instala la extensión',
+    text: 'Agrégala a Chrome desde la Chrome Web Store. Es una extensión, no un programa del sistema.',
+  },
+  {
+    title: 'Pega tu configuración',
+    text: 'Introduce la URL del PAC, tu usuario y tu contraseña, tal como aparecen en tu cuenta.',
+  },
+  {
+    title: 'Conéctate',
+    text: 'Pulsa Conectar. Chrome envía el tráfico por el nodo asignado; desconéctate cuando quieras.',
+  },
+];
+---
+
+<section id="como-funciona" class="border-t border-white/10 bg-white/[0.02]">
+  <div class="mx-auto max-w-6xl px-6 py-20">
+    <h2 class="text-3xl font-semibold tracking-tight">Cómo funciona</h2>
+    <ol class="mt-12 grid gap-8 md:grid-cols-3">
+      {steps.map((step, i) => (
+        <li class="rounded-xl border border-white/10 p-6">
+          <span class="text-sm font-mono text-emerald-400">0{i + 1}</span>
+          <h3 class="mt-3 text-xl font-semibold">{step.title}</h3>
+          <p class="mt-2 text-slate-300">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

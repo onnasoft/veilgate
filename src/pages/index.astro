@@ -1,10 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Steps from '../components/Steps.astro';
+import Features from '../components/Features.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<Layout title="Veilgate">
-  <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-6 px-6">
-    <h1 class="text-4xl font-semibold tracking-tight">Veilgate</h1>
-    <p class="text-lg text-slate-300">Acceso web protegido, a través de tu proxy gestionado.</p>
+<Layout title="Veilgate: acceso web protegido">
+  <Header />
+  <main>
+    <Hero />
+    <Steps />
+    <Features />
+    <Faq />
   </main>
+  <Footer />
 </Layout>

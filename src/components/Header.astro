@@ -1,0 +1,21 @@
+---
+const nav = [
+  { href: '#como-funciona', label: 'Cómo funciona' },
+  { href: '#caracteristicas', label: 'Características' },
+  { href: '#preguntas', label: 'Preguntas' },
+];
+---
+
+<header class="border-b border-white/10">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <a href="/" class="text-lg font-semibold tracking-tight">Veilgate</a>
+    <ul class="hidden gap-6 text-sm text-slate-300 md:flex">
+      {nav.map((item) => (
+        <li><a href={item.href} class="hover:text-white">{item.label}</a></li>
+      ))}
+    </ul>
+    <a href="/login" class="rounded-md bg-emerald-400 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-emerald-300">
+      Iniciar sesión
+    </a>
+  </nav>
+</header>

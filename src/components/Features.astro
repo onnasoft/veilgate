@@ -1,0 +1,20 @@
+---
+const features = [
+  { title: 'Solo tu navegador', text: 'Protegemos el tráfico de Chrome. El resto del equipo no se modifica.' },
+  { title: 'Acceso con usuario y contraseña', text: 'Cada cuenta tiene sus credenciales. Un intento fallido repetido bloquea la IP temporalmente.' },
+  { title: 'Nodos en varias regiones', text: 'Tu conexión sale por el nodo más cercano a tu cuenta, con un nombre propio y certificado público.' },
+  { title: 'Control de destinos', text: 'Solo se permiten los sitios que tu plan incluye. Lo demás se bloquea antes de salir.' },
+];
+---
+
+<section id="caracteristicas" class="mx-auto max-w-6xl px-6 py-20">
+  <h2 class="text-3xl font-semibold tracking-tight">Características</h2>
+  <div class="mt-12 grid gap-6 md:grid-cols-2">
+    {features.map((f) => (
+      <div class="rounded-xl border border-white/10 p-6">
+        <h3 class="text-lg font-semibold">{f.title}</h3>
+        <p class="mt-2 text-slate-300">{f.text}</p>
+      </div>
+    ))}
+  </div>
+</section>
