@@ -1,0 +1,25 @@
+---
+// Prices are not published yet. The plan names are placeholders until the
+// pricing is decided.
+const plans = [
+  { name: 'Trial', detail: 'Full access for 7 days.' },
+  { name: 'Monthly', detail: 'Billed every month. Cancel at any time.' },
+  { name: 'Annual', detail: 'Billed once a year, at a lower monthly rate.' },
+];
+---
+
+<section id="plans" class="border-t border-white/10 bg-white/[0.02]">
+  <div class="mx-auto max-w-6xl px-6 py-20">
+    <h2 class="text-3xl font-semibold tracking-tight">Plans</h2>
+    <p class="mt-4 max-w-3xl text-slate-300">Pricing is being finalized. Sign up to be notified when plans open.</p>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {plans.map((p) => (
+        <div class="flex flex-col rounded-xl border border-white/10 p-6">
+          <h3 class="text-xl font-semibold">{p.name}</h3>
+          <p class="mt-2 flex-1 text-slate-300">{p.detail}</p>
+          <p class="mt-6 text-sm text-slate-400">Coming soon</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

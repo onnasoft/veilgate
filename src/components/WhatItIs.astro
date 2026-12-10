@@ -1,0 +1,31 @@
+---
+const isItems = [
+  'Protected access for your browser (Chrome and other Chromium browsers)',
+  'A username and password for your account, with an encrypted connection to our nodes',
+  'Access to websites from other regions, where the website allows it',
+];
+const isNotItems = [
+  'A system-wide VPN: other applications and the rest of your computer are not covered',
+  'Anonymous browsing: our nodes can see the traffic that passes through them',
+  'A way to get around the law, or to break the terms of the sites you visit',
+];
+---
+
+<section id="what-it-is" class="mx-auto max-w-6xl px-6 py-20">
+  <h2 class="text-3xl font-semibold tracking-tight">What Veilgate is, and what it isn't</h2>
+  <p class="mt-4 max-w-3xl text-slate-300">A clear definition, so you know what you are buying before you pay.</p>
+  <div class="mt-12 grid gap-6 md:grid-cols-2">
+    <div class="rounded-xl border border-emerald-400/30 bg-emerald-400/5 p-6">
+      <h3 class="text-lg font-semibold text-emerald-300">Veilgate is</h3>
+      <ul class="mt-4 space-y-3 text-slate-200">
+        {isItems.map((item) => <li class="flex gap-3"><span class="text-emerald-400">✓</span><span>{item}</span></li>)}
+      </ul>
+    </div>
+    <div class="rounded-xl border border-white/10 p-6">
+      <h3 class="text-lg font-semibold text-slate-300">Veilgate is not</h3>
+      <ul class="mt-4 space-y-3 text-slate-300">
+        {isNotItems.map((item) => <li class="flex gap-3"><span class="text-slate-500">✕</span><span>{item}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</section>

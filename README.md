@@ -37,9 +37,23 @@ Sitio: `veilgate.onnasoft.us` (pendiente de configurar en Cloudflare).
 
 **Nodos de proxy (Doppler).** Doppler corre en VPS con IP pública, uno por región. Cada nodo es una réplica de la configuración del plano de control y aplica ACL, login y límites. Cada nodo tiene su propio nombre bajo `proxy.onnasoft.us` y su certificado público, para que el navegador confíe sin importar una CA propia.
 
-**Extensión de Chrome.** Guarda la URL del PAC y las credenciales, y las aplica al navegador. Hoy vive en el repositorio de Doppler, en `extension/chrome`; se distribuirá aparte.
+**Extensión de Chrome.** Hoy es un prototipo en `extension/chrome` del repositorio de Doppler: el usuario pega la URL del PAC y sus credenciales, y la extensión las guarda. No es la versión definitiva.
+
+**Extensión definitiva (diseño).** La extensión se autentica contra Veilgate, no contra un nodo:
+1. El usuario inicia sesión en Veilgate desde la extensión.
+2. Veilgate responde con un token de sesión de corta duración, y con el nodo asignado según la región del cliente.
+3. La extensión aplica el PAC de ese nodo, y el login del proxy usa el token, no la contraseña guardada.
+4. El token se renueva y se revoca al cerrar sesión o al cambiar la contraseña, lo que resuelve la caché de credenciales de Chrome.
+
+Así el usuario no escribe la URL del PAC ni guarda una contraseña en claro, y el servicio decide a qué región y nodo se conecta cada cuenta. Firefox usaría la misma lógica, con su propia extensión; hoy no existe.
 
 **Datos.** D1 para empezar. Si el modelo crece, se puede migrar a Postgres con Hyperdrive sin cambiar la API.
+
+### Decisiones tomadas
+
+- **Nodos en AWS por ahora.** Algunos sitios bloquean las IPs de centros de datos, incluidas las de AWS. Lo anunciamos en el landing, y no prometemos acceso a ningún sitio concreto.
+- **Internet residencial más adelante.** Solo se usan líneas contratadas a nombre de la empresa. No se usan equipos de terceros como salidas sin su consentimiento explícito.
+- **Reembolso de 30 días.** Reembolso completo si el cliente lo pide dentro de los primeros 30 días desde la compra. Después del plazo no hay reembolso, salvo que se decida caso por caso. No se devuelve dinero por sitios concretos que bloqueen la IP fuera de ese plazo.
 
 ### Decisiones abiertas
 
@@ -64,13 +78,17 @@ Sitio: `veilgate.onnasoft.us` (pendiente de configurar en Cloudflare).
 - [x] Tailwind con la integración de Vite
 - [x] Layout base y página de inicio
 - [x] Adaptador de Cloudflare
+- [x] Landing en inglés con secciones, diagrama y gráficos de la prueba de carga
+- [x] Política de reembolso de 30 días (decidida, ver arriba)
 
 ### Web
 - [ ] Página de precios
 - [ ] Login y registro (proveedor por decidir)
 - [ ] Panel del cliente: estado de la conexión, URL del PAC, credenciales
 - [ ] Cambio de contraseña y cierre de sesiones
-- [ ] Páginas legales: términos, privacidad y política de reembolsos
+- [ ] Páginas legales: términos, privacidad, y la política de reembolso de 30 días
+- [ ] Aviso en el landing: algunos sitios pueden bloquear el tráfico de centros de datos
+- [ ] Precios: decidir precio mensual y anual, con el costo real por cliente
 
 ### Plano de control
 - [ ] Esquema de D1: clientes, planes, nodos, configuraciones
@@ -90,9 +108,11 @@ Sitio: `veilgate.onnasoft.us` (pendiente de configurar en Cloudflare).
 - [ ] Monitoreo: métricas de Doppler y alertas de disponibilidad
 
 ### Extensión de Chrome
-- [ ] Cifrar la contraseña guardada, o no guardarla
-- [ ] Resolver la caché de credenciales del proxy al cambiar la contraseña
+- [ ] Extensión definitiva: login contra Veilgate, token de sesión y nodo asignado por región (reemplaza al prototipo)
+- [ ] Cifrar la contraseña guardada, o no guardarla (el diseño definitivo no la guarda)
+- [ ] Resolver la caché de credenciales del proxy al cambiar la contraseña (el diseño definitivo usa tokens revocables)
 - [ ] Preparar la publicación en la Chrome Web Store
+- [ ] Extensión para Firefox: escrita en `doppler/extension/firefox`, igual a la de Chrome, pero sin validar con `web-ext lint` ni probada en Firefox. Hasta que pase la prueba, el landing dice "Firefox is coming soon"
 
 ### Operación
 - [ ] Dominio `veilgate.onnasoft.us` en Cloudflare
