@@ -55,6 +55,19 @@ Así el usuario no escribe la URL del PAC ni guarda una contraseña en claro, y 
 - **Internet residencial más adelante.** Solo se usan líneas contratadas a nombre de la empresa. No se usan equipos de terceros como salidas sin su consentimiento explícito.
 - **Reembolso de 30 días.** Reembolso completo si el cliente lo pide dentro de los primeros 30 días desde la compra. Después del plazo no hay reembolso, salvo que se decida caso por caso. No se devuelve dinero por sitios concretos que bloqueen la IP fuera de ese plazo.
 
+- **Protocolo de la VPN: CONNECT-UDP (RFC 9298, MASQUE) sobre HTTP/3.** Es el protocolo elegido para llevar UDP a través de los nodos, y se monta sobre QUIC. WireGuard queda descartado como protocolo de datos para el proxy: el plano de control (cuentas, dispositivos, IPs y configuración) se diseña igual con cualquier túnel. Ver "Requisitos de CONNECT-UDP".
+
+### Requisitos de CONNECT-UDP
+
+CONNECT-UDP viaja sobre HTTP/3 (QUIC), no sobre TCP. Estos son los cambios que implica:
+
+- **Puerto:** UDP 443 abierto en cada nodo, en el grupo de seguridad de AWS y en el firewall del host. Los puertos actuales de Doppler no cambian: TCP 5000 (HTTP CONNECT), TCP 5443 (TLS y PAC), TCP 5444 (sincronización). El nodo necesita además salida UDP libre hacia internet.
+- **Certificado:** QUIC exige TLS 1.3 con un certificado válido para el nombre del nodo. Por eso el ACME de la sección de certificados es obligatorio para este modo, no opcional.
+- **Doppler:** hoy no habla HTTP/3 ni CONNECT-UDP. Hay que agregar un listener QUIC y el manejo de la petición `:protocol: connect-udp`. Revisar primero las librerías Go (quic-go y, si encaja, masque-go), comprobando su estado y licencia.
+- **Autenticación:** la petición CONNECT-UDP lleva las credenciales en `Proxy-Authorization`, igual que el CONNECT actual, y la ACL se aplica por destino y puerto.
+- **Cliente:** un navegador no usa CONNECT-UDP como proxy para todo su tráfico, así que la VPN necesita un cliente nativo (Linux primero), no la extensión. Este cliente también tiene que decidir cómo captura el tráfico del equipo: con CONNECT-UDP solo se transporta UDP hacia destinos concretos; para todo el tráfico IP hace falta CONNECT-IP (RFC 9484) y una interfaz TUN.
+- **Límite de la ruta:** si una red bloquea QUIC o el puerto UDP 443, el cliente no puede conectarse. No hay un respaldo sobre TCP en esta decisión; si se necesita, habrá que decidirlo aparte.
+
 ### Decisiones abiertas
 
 - **Firma en Workers o en un nodo Go.** Workers no ejecuta Go. La firma Ed25519 se puede hacer con Web Crypto, pero el formato del snapshot de Doppler tiene que coincidir byte a byte con `internal/snapshot`. Otra opción es un servicio Go pequeño que firme, desplegado en un nodo.
@@ -106,13 +119,21 @@ Así el usuario no escribe la URL del PAC ni guarda una contraseña en claro, y 
 - [ ] Certificados públicos por nodo (ACME)
 - [ ] Nombres `eu1.proxy.onnasoft.us` y un segundo nodo en otra región
 - [ ] Monitoreo: métricas de Doppler y alertas de disponibilidad
+- [ ] UDP 443 abierto en el grupo de seguridad y en el firewall del nodo, con salida UDP
+- [ ] Doppler: listener HTTP/3 (QUIC) y CONNECT-UDP, con pruebas en contenedor
+- [ ] Decidir si la VPN de Linux necesita CONNECT-IP además de CONNECT-UDP
+
+### Cliente VPN (Linux)
+- [ ] Cliente nativo que habla HTTP/3 con CONNECT-UDP, con login por nodo
+- [ ] Prueba en contenedor: TCP y UDP salen por el nodo, y el DNS no sale por la interfaz física
 
 ### Extensión de Chrome
 - [ ] Extensión definitiva: login contra Veilgate, token de sesión y nodo asignado por región (reemplaza al prototipo)
 - [ ] Cifrar la contraseña guardada, o no guardarla (el diseño definitivo no la guarda)
 - [ ] Resolver la caché de credenciales del proxy al cambiar la contraseña (el diseño definitivo usa tokens revocables)
 - [ ] Preparar la publicación en la Chrome Web Store
-- [ ] Extensión para Firefox: escrita en `doppler/extension/firefox`, igual a la de Chrome, pero sin validar con `web-ext lint` ni probada en Firefox. Hasta que pase la prueba, el landing dice "Firefox is coming soon"
+- [x] Extensión para Firefox (`doppler/extension/firefox`): pasa las pruebas automatizadas de `test/containers/run.sh` (checks 10a y 10b), con Firefox ESR en un contenedor. Falta validarla en un Firefox real, y `web-ext lint`.
+- [ ] Firefox: el usuario debe permitir la extensión en ventanas privadas (`about:addons` → Veilgate → "Ejecutar en ventanas privadas"). Sin ese permiso, Firefox no deja que la extensión cambie el proxy. Hay que explicarlo en la guía de instalación; no hay forma de evitarlo sin el permiso.
 
 ### Operación
 - [ ] Dominio `veilgate.onnasoft.us` en Cloudflare
